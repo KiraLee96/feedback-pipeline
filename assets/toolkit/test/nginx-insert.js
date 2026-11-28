@@ -13,27 +13,27 @@ const dir = path.join(__dirname, '.tmp-nginx')
 fs.mkdirSync(dir, { recursive: true })
 const conf = path.join(dir, 'family-trip')
 
-// 结构上模仿 FamilyTrip 真实站点：一个带 default_server 的 80 块（food-api）、
+// 结构上模仿真实站点：一个带 default_server 的 80 块（同机另一个服务）、
 // 一个 80 跳转块、一个 443 块，块里有嵌套花括号和 = 精确匹配
 const fixture = `
-# 共机红线：别动 food-api
+# 共机红线：别动另一个站点
 server {
     listen 80 default_server;
-    server_name 82.156.30.50;
+    server_name 203.0.113.10;
     location /api/ { proxy_pass http://127.0.0.1:5050; }
 }
 
 server {
     listen 80;
-    server_name api.familytripallinone.cn;
+    server_name api.example.com;
     location / { return 301 https://$host$request_uri; }
 }
 
 server {
     listen 443 ssl;
     http2 on;
-    server_name api.familytripallinone.cn;
-    ssl_certificate /etc/letsencrypt/live/api.familytripallinone.cn/fullchain.pem;
+    server_name api.example.com;
+    ssl_certificate /etc/letsencrypt/live/api.example.com/fullchain.pem;
 
     location /media-files/upload {
         proxy_pass http://127.0.0.1:3010;
@@ -62,8 +62,7 @@ ok('第一次插入', r1.changed === true)
 ok('插入了 include 行', incIdx > -1)
 ok('落在 443 块内', lines.slice(0, incIdx).filter((l) => /listen\s+[^;]*443/.test(l)).length === 1)
 ok('80 块没被碰', lines.slice(0, incIdx).filter((l) => /listen\s+80/.test(l)).length === 2)
-ok('food-api 还在', after.includes('127.0.0.1:5050'))
-ok('include 在最外层 server 的末尾前', /familytrip-feedback\.conf;\s*\n\}/.test(after))
+ok('food-api 还在', after.includes('127.0.0.1:5050'))ok('include 在最外层 server 的末尾前', /familytrip-feedback\.conf;\s*\n\}/.test(after))
 
 const bal = [...after].reduce((n, ch) => n + (ch === '{' ? 1 : ch === '}' ? -1 : 0), 0)
 ok('花括号平衡', bal === 0, `balance=${bal}`)

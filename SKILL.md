@@ -24,7 +24,7 @@ description: >-
 
 | 要做的事 | 读 |
 |---|---|
-| 挂到已有站点上（服务器已跑着 nginx + PM2，如 FamilyTrip） | `references/deploy-shared.md` |
+| 挂到已有站点上（服务器已跑着 nginx + PM2） | `references/deploy-shared.md` |
 | 干净机器、新子域名、systemd | `references/deploy-standalone.md` |
 | 换到另一个项目 | `references/adapt-to-new-project.md` |
 | 出错了 | `references/troubleshooting.md` |
@@ -67,10 +67,5 @@ npm run doctor        # 真的请求飞书 / 模型 / 仓库，不是只查字�
 
 ## 维护
 
-`assets/toolkit/` 是发布版；开发改动在工作区的 `familytrip-feedback/`，改完同步过来：
-
-```bash
-rsync -a --exclude data --exclude state --exclude outbox --exclude .env \
-      --exclude node_modules --exclude skill \
-      familytrip-feedback/ ~/.dsh/skills/feedback-pipeline/assets/toolkit/
-```
+仓库本身就是 skill 目录，直接 clone 到 `~/.dsh/skills/feedback-pipeline` 即可。
+更新用 `git pull`。`assets/toolkit/` 是唯一的代码副本，别在别处再放一份。

@@ -51,7 +51,7 @@ async function checkEnv() {
   const repo = process.env.ISSUES_REPO || ''
   if (!repo) bad('ISSUES_REPO 为空')
   else if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || /yourname|owner\/repo/i.test(repo)) {
-    bad(`ISSUES_REPO 还是占位值：${repo}`, '要形如 KiraLee96/FamilyTrip')
+    bad(`ISSUES_REPO 还是占位值：${repo}`, '要形如 owner/repo')
   } else ok(`ISSUES_REPO  ${repo}`)
 
   const optional = ['FEISHU_VERIFY_TOKEN', 'FEISHU_ENCRYPT_KEY']

@@ -1,8 +1,8 @@
 {
-  "name": "familytrip-feedback",
+  "name": "feedback-pipeline-toolkit",
   "version": "0.3.0",
   "private": true,
-  "description": "familytrip 用户反馈采集 + 自动整理成工单，交给编码 agent",
+  "description": "用户反馈采集 + 自动整理成工单，交给编码 agent",
   "type": "commonjs",
   "engines": { "node": ">=20.6" },
   "scripts": {

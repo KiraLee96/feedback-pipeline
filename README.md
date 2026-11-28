@@ -129,6 +129,12 @@ assets/toolkit/          可独立运行的完整程序
 单机、单人产品、几千条量级。`cat` 和 `grep` 就是最好的查询工具，部署时不用装 MySQL。
 真要搬 Postgres，改 `lib/store.js` 里四个函数。
 
+## 一个命名上的说明
+
+进程名、systemd unit、nginx snippet 里都叫 `familytrip-feedback` —— 那是它第一次
+真实部署时的项目名，后来没改。改动会打断已经跑起来的实例，所以留着。
+当成一个无意义标识符就好，或者你部署时统一替换（`deploy/` 里有几处）。
+
 ## 许可
 
 MIT

@@ -16,7 +16,7 @@
 
 `buildIssueBody()` 要产出**编码 agent 认得的结构**。
 
-FamilyTrip 用的是仓库里的 `.github/ISSUE_TEMPLATE/task.md`（目标 / 涉及 / 验收 / 边界）。
+参考实现用的是仓库里的 `.github/ISSUE_TEMPLATE/task.md`（目标 / 涉及 / 验收 / 边界）。
 注意：**通过 API 建的 issue 不会套用 issue template**，必须自己把正文写成模板的样子。
 
 两个环境变量可以不改代码就调整：

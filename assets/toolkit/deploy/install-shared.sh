@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 #
-# 把反馈流水线挂到已有的 FamilyTrip 站点上（不新建子域名、不动现有服务）
+# 把反馈流水线挂到已有的站点上（不新建子域名、不动现有服务）
 #
-#   bash deploy/install-shared.sh                      # 先看会做什么
-#   bash deploy/install-shared.sh --apply-nginx        # 连 nginx 一起改
+#   bash deploy/install-shared.sh --domain=api.example.com \
+#        --nginx-conf=/etc/nginx/sites-available/your-site [--apply-nginx]
 #
-# 前提：这台机器上 api.familytripallinone.cn 已经跑通（nginx + certbot + pm2）。
-# 我们只是加三个路径前缀和一个小进程，不碰 food-api(:5050) 和 XLFamily(:3000)。
+# 前提：这台机器上该域名已经跑通（nginx + 证书 + pm2）。
+# 我们只是加三个路径前缀和一个小进程。
 #
 set -euo pipefail
 

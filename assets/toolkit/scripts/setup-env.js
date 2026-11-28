@@ -22,7 +22,7 @@ const FIELDS = [
   { key: 'FEISHU_VERIFY_TOKEN', label: '飞书 Verification Token', where: '应用 → 事件与回调 → 加密策略', secret: true },
   { key: 'FEISHU_ENCRYPT_KEY', label: '飞书 Encrypt Key', where: '同页；不想开加密就直接回车留空', secret: true },
   { key: 'LLM_API_KEY', label: 'LLM API Key', where: 'platform.deepseek.com → API keys', secret: true },
-  { key: 'ISSUES_REPO', label: '仓库', where: '格式 owner/repo', secret: false, default: 'KiraLee96/FamilyTrip' },
+  { key: 'ISSUES_REPO', label: '仓库', where: '格式 owner/repo，例如 octocat/hello-world', secret: false },
   { key: 'ISSUES_TOKEN', label: '仓库 token', where: 'GitHub Fine-grained token，Issues 读写', secret: true },
   { key: 'AUTO_PUSH', label: '自动建单（0=只出草稿 / 1=真建）', where: '', secret: false, default: '0' },
 ]
