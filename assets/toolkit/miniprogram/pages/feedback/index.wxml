@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="tip">
+    说清「点了哪里 / 看到什么 / 本该是什么」，比"有点卡"有用得多。当前页面和版本号会自动带上。
+  </view>
+
+  <textarea
+    class="input"
+    value="{{text}}"
+    bindinput="onInput"
+    maxlength="2000"
+    auto-height
+    placeholder="比如：点行程详情，进去 1 秒就白屏了，退出来重进才好"
+  />
+
+  <view class="actions">
+    <button size="mini" bindtap="pickPhoto">相册 / 拍照</button>
+    <button size="mini" bindtap="pickFromChat">从聊天记录选</button>
+  </view>
+
+  <view class="shots" wx:if="{{shots.length}}">
+    <view class="shot" wx:for="{{shots}}" wx:key="path">
+      <image src="{{item.path}}" mode="aspectFill" bindtap="previewShot" data-i="{{index}}" />
+      <text class="del" bindtap="removeShot" data-i="{{index}}">×</text>
+    </view>
+  </view>
+
+  <view class="ctx" wx:if="{{ctxText}}">自动附带：{{ctxText}}</view>
+
+  <button class="submit" type="primary" loading="{{sending}}" bindtap="submit">提交反馈</button>
+</view>

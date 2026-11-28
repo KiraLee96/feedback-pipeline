@@ -1,0 +1,17 @@
+{
+  "name": "familytrip-feedback",
+  "version": "0.3.0",
+  "private": true,
+  "description": "familytrip 用户反馈采集 + 自动整理成工单，交给编码 agent",
+  "type": "commonjs",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "start": "node server/index.js",
+    "doctor": "node scripts/doctor.js",
+    "triage": "node triage/run.js",
+    "triage:mock": "node triage/run.js --mock",
+    "triage:push": "node triage/run.js --push",
+    "pending": "node scripts/promote.js --list",
+    "test": "node test/smoke.js"
+  }
+}

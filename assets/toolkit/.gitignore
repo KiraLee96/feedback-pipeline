@@ -1,0 +1,7 @@
+.env
+data/
+state/
+outbox/
+node_modules/
+.npm-cache/
+.tmp-smoke-data/

@@ -1,0 +1,14 @@
+# 全部按 LF 存：仓库要能直接 clone 到 Linux 上跑 bash
+* text=auto eol=lf
+
+*.sh    text eol=lf
+*.conf  text eol=lf
+*.js    text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+*.yml   text eol=lf
+
+# 二进制
+*.png   binary
+*.jpg   binary
+*.tgz   binary
